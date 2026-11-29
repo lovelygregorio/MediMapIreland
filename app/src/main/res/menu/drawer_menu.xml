@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Main navigation options -->
+    <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/navHome"
+            android:icon="@android:drawable/ic_menu_view"
+            android:title="Home" />
+
+        <item
+            android:id="@+id/navAddFacility"
+            android:icon="@android:drawable/ic_input_add"
+            android:title="Add Healthcare Facility" />
+
+        <item
+            android:id="@+id/navViewFacilities"
+            android:icon="@android:drawable/ic_menu_agenda"
+            android:title="View Healthcare Facilities" />
+
+        <item
+            android:id="@+id/navFacilitiesMap"
+            android:icon="@android:drawable/ic_dialog_map"
+            android:title="Facilities Map" />
+
+    </group>
+
+    <!-- Account navigation -->
+    <item android:title="Account">
+        <menu>
+            <item
+                android:id="@+id/navLogout"
+                android:icon="@android:drawable/ic_lock_power_off"
+                android:title="Logout" />
+        </menu>
+    </item>
+
+</menu>
