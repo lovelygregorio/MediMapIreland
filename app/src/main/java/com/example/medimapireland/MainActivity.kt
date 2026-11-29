@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.medimapireland.activities.HealthcareFacilityActivity
 import com.example.medimapireland.activities.HealthcareFacilityListActivity
 import com.example.medimapireland.databinding.ActivityMainBinding
+import com.example.medimapireland.activities.FacilitiesMapActivity
 
 // Main screen of MediMap Ireland
 class MainActivity : AppCompatActivity() {
@@ -16,6 +17,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
 
         // Initialise View Binding
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -41,6 +43,12 @@ class MainActivity : AppCompatActivity() {
                 HealthcareFacilityListActivity::class.java
             )
             // Launch the screen displaying saved facilities
+            startActivity(intent)
+
+        }
+        // Open the map displaying all saved healthcare facilities
+        binding.btnViewFacilitiesMap.setOnClickListener {
+            val intent = Intent(this, FacilitiesMapActivity::class.java)
             startActivity(intent)
         }
     }

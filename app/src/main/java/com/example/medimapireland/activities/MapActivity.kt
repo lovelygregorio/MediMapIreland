@@ -13,6 +13,7 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
+import com.example.medimapireland.activities.FacilitiesMapActivity
 
 // Screen for selecting a healthcare facility location
 class MapActivity : AppCompatActivity(), OnMapReadyCallback {
@@ -33,6 +34,7 @@ class MapActivity : AppCompatActivity(), OnMapReadyCallback {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
 
         // Load the map screen XML layout
         binding = ActivityMapBinding.inflate(layoutInflater)

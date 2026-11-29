@@ -68,6 +68,10 @@
             android:name=".activities.MapActivity"
             android:exported="false" />
 
+        <!-- Activity for displaying all saved healthcare facilities on Google Maps -->
+        <activity
+            android:name=".activities.FacilitiesMapActivity"
+            android:exported="false" />
 
     </application>
 
