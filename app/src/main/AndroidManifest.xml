@@ -62,6 +62,13 @@
             android:name=".activities.HealthcareFacilityListActivity"
             android:exported="false" />
 
+        <!-- Activity for selecting a healthcare facility location
+            using Google Maps -->
+        <activity
+            android:name=".activities.MapActivity"
+            android:exported="false" />
+
+
     </application>
 
 </manifest>

@@ -2,6 +2,7 @@ package com.example.medimapireland.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.medimapireland.R
 import com.example.medimapireland.databinding.ActivityMapBinding
@@ -45,12 +46,23 @@ class MapActivity : AppCompatActivity(), OnMapReadyCallback {
         // Disable confirmation until Google Maps is ready
         binding.btnConfirmLocation.isEnabled = false
 
-        // Locate and initialise the Google Maps fragment
+        // Locate the Google Maps fragment safely
         val mapFragment = supportFragmentManager
-            .findFragmentById(R.id.map) as SupportMapFragment
+            .findFragmentById(R.id.map) as? SupportMapFragment
 
-        mapFragment.getMapAsync(this)
+// Initialise Google Maps if the fragment is available
+        if (mapFragment != null) {
+            mapFragment.getMapAsync(this)
+        } else {
+            Toast.makeText(
+                this,
+                "Unable to initialise Google Maps",
+                Toast.LENGTH_LONG
+            ).show()
 
+            finish()
+            return
+        }
         // Return the selected location when the user confirms
         binding.btnConfirmLocation.setOnClickListener {
             confirmLocation()

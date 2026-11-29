@@ -178,7 +178,10 @@ class HealthcareFacilityActivity : AppCompatActivity() {
                         county = county,
                         facilityType = facilityType,
                         ownership = ownership,
-                        services = services
+                        services = services,
+                        lat = latitude,
+                        lng = longitude,
+                        zoom = zoom
                     )
 
                     // Update the facility in shared JSON storage
