@@ -10,6 +10,7 @@ import com.example.medimapireland.databinding.ActivityLoginBinding
 import com.example.medimapireland.helpers.SessionManager
 import com.example.medimapireland.helpers.verifyPassword
 import com.example.medimapireland.main.MainApp
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 
 class LoginActivity : AppCompatActivity() {
 
@@ -18,6 +19,10 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
+        // Display the splash screen when the application launches
+        installSplashScreen()
+
         super.onCreate(savedInstanceState)
 
         // Initialise View Binding

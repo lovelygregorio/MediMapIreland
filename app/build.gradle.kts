@@ -76,6 +76,9 @@ dependencies {
     // Navigation drawer support
     implementation("androidx.drawerlayout:drawerlayout:1.2.0")
 
+    // Android SplashScreen API
+    implementation("androidx.core:core-splashscreen:1.0.1")
+
 
     //dependecies for testing
     testImplementation(libs.junit)
