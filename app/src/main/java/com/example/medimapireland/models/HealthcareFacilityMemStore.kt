@@ -44,6 +44,7 @@ class HealthcareFacilityMemStore : HealthcareFacilityStore {
             found.lat = facility.lat
             found.lng = facility.lng
             found.zoom = facility.zoom
+            found.image = facility.image
         }
     }
 
