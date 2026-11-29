@@ -111,6 +111,11 @@ class HealthcareFacilityActivity : AppCompatActivity() {
         binding = ActivityHealthcareFacilityBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Handle Up navigation to return to the previous screen
+        binding.toolbar.setNavigationOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
         // Get the application and its facility storage
         app = application as MainApp
 

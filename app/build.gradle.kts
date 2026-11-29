@@ -73,6 +73,10 @@ dependencies {
     // Google Location Services for accessing the user's current location
     implementation("com.google.android.gms:play-services-location:21.3.0")
 
+    // Navigation drawer support
+    implementation("androidx.drawerlayout:drawerlayout:1.2.0")
+
+
     //dependecies for testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)

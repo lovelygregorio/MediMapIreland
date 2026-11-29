@@ -58,6 +58,11 @@ class FacilitiesMapActivity : AppCompatActivity(), OnMapReadyCallback {
         binding = ActivityFacilitiesMapBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Handle Up navigation to return to the previous screen
+        binding.toolbar.setNavigationOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
         // Access the shared healthcare facility store
         app = application as MainApp
 

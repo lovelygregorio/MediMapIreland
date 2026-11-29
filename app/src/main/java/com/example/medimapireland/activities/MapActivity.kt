@@ -13,7 +13,7 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
-import com.example.medimapireland.activities.FacilitiesMapActivity
+
 
 // Screen for selecting a healthcare facility location
 class MapActivity : AppCompatActivity(), OnMapReadyCallback {
@@ -39,6 +39,11 @@ class MapActivity : AppCompatActivity(), OnMapReadyCallback {
         // Load the map screen XML layout
         binding = ActivityMapBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Handle Up navigation without confirming a new location
+        binding.toolbar.setNavigationOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
 
         // Retrieve existing coordinates if a location was previously selected
         latitude = intent.getDoubleExtra("latitude", 53.3498)
