@@ -11,10 +11,10 @@
     <!-- Allow the application to access the user's approximate location -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
-
-    <!-- Application configuration and registration of MainApp
-         for shared healthcare facility storage -->
-
+    <!--
+     Application configuration and registration of MainApp
+         for shared healthcare facility storage
+    -->
     <application
         android:name=".main.MainApp"
         android:allowBackup="true"
@@ -31,17 +31,13 @@
             android:name="com.google.android.geo.API_KEY"
             android:value="${MAPS_API_KEY}" />
 
-
-        <!-- Main activity displays the home screen of MediMap Ireland -->
-
+        <!-- Login screen and application entry point -->
         <activity
-            android:name=".MainActivity"
+            android:name=".activities.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
 
-
-            <!-- Defines MainActivity as the starting screen
-                when the application is launched -->
+            <!-- Defines LoginActivity as the application starting screen -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -49,21 +45,38 @@
             </intent-filter>
         </activity>
 
+        <!-- Activity for registering new users -->
+        <activity
+            android:name=".activities.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Main home screen for authenticated users -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+
         <!-- Activity for adding a new healthcare facility -->
         <activity
             android:name=".activities.HealthcareFacilityActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-
-        <!-- Activity for displaying saved healthcare facilities
-             in a scrollable RecyclerView list -->
+        <!--
+             Activity for displaying saved healthcare facilities
+             in a scrollable RecyclerView list
+        -->
         <activity
             android:name=".activities.HealthcareFacilityListActivity"
             android:exported="false" />
 
-        <!-- Activity for selecting a healthcare facility location
-            using Google Maps -->
+        <!--
+             Activity for selecting a healthcare facility location
+            using Google Maps
+        -->
         <activity
             android:name=".activities.MapActivity"
             android:exported="false" />
