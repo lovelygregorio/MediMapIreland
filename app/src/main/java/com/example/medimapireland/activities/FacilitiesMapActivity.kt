@@ -20,6 +20,7 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.gms.tasks.CancellationTokenSource
+import com.example.medimapireland.adapters.FacilityInfoWindowAdapter
 
 class FacilitiesMapActivity : AppCompatActivity(), OnMapReadyCallback {
 
@@ -83,6 +84,9 @@ class FacilitiesMapActivity : AppCompatActivity(), OnMapReadyCallback {
         // Enable map zoom controls
         map.uiSettings.isZoomControlsEnabled = true
 
+        // Set the custom facility information window
+        map.setInfoWindowAdapter(FacilityInfoWindowAdapter(this))
+
         // Display saved healthcare facilities
         displayFacilities()
 
@@ -126,15 +130,17 @@ class FacilitiesMapActivity : AppCompatActivity(), OnMapReadyCallback {
 
             val location = LatLng(facility.lat, facility.lng)
 
-            map.addMarker(
+            val marker = map.addMarker(
                 MarkerOptions()
                     .position(location)
                     .title(facility.name)
-                    .snippet(
-                        "${facility.facilityType} | ${facility.county}"
-                    )
+                    .snippet("${facility.facilityType} | ${facility.county}")
             )
 
+// Associate the healthcare facility with its marker
+            marker?.tag = facility
+
+            // Include the facility location in the map boundaries
             boundsBuilder.include(location)
         }
 

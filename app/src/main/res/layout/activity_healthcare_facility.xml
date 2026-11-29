@@ -134,6 +134,43 @@
             android:layout_marginTop="8dp"
             android:text="Set Location" />
 
+        <!-- Heading for the facility image section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Facility Image"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- Displays the selected or captured facility image -->
+        <ImageView
+            android:id="@+id/facilityImage"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="8dp"
+            android:background="#EEEEEE"
+            android:contentDescription="Healthcare facility image"
+            android:scaleType="centerCrop"
+            android:src="@android:drawable/ic_menu_gallery" />
+
+        <!-- Allows the user to select an image from the gallery -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnChooseImage"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Choose Image" />
+
+        <!-- Allows the user to capture an image using the camera -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTakePhoto"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Take Photo" />
+
         <!-- Save button -->
         <Button
             android:id="@+id/btnSaveFacility"

@@ -12,5 +12,8 @@ data class HealthcareFacilityModel(
     var services: String = "",
     var lat: Double = 53.3498,
     var lng: Double = -6.2603,
-    var zoom: Float = 12f
+    var zoom: Float = 12f,
+
+    // Stores the path of the selected facility image
+    var image: String = ""
 )

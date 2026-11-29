@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="250dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- Display the facility photograph -->
+    <ImageView
+        android:id="@+id/mapFacilityImage"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:contentDescription="Healthcare facility image"
+        android:scaleType="centerCrop"
+        android:src="@android:drawable/ic_menu_gallery" />
+
+    <!-- Display the facility name -->
+    <TextView
+        android:id="@+id/mapFacilityName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <!-- Display the facility county -->
+    <TextView
+        android:id="@+id/mapFacilityCounty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp" />
+
+    <!-- Display the facility type -->
+    <TextView
+        android:id="@+id/mapFacilityType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp" />
+
+    <!-- Display the facility ownership -->
+    <TextView
+        android:id="@+id/mapFacilityOwnership"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp" />
+
+    <!-- Display the available services -->
+    <TextView
+        android:id="@+id/mapFacilityServices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:maxLines="3"
+        android:ellipsize="end"
+        android:textSize="14sp" />
+
+</LinearLayout>
