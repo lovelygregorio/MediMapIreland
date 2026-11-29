@@ -35,6 +35,7 @@
         <activity
             android:name=".activities.LoginActivity"
             android:exported="true"
+            android:theme="@style/Theme.MediMapIreland.Splash"
             android:windowSoftInputMode="adjustResize">
 
             <!-- Defines LoginActivity as the application starting screen -->
