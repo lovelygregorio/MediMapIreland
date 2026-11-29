@@ -40,4 +40,32 @@
         android:text="Ownership"
         android:layout_marginTop="4dp" />
 
+    <TextView
+        android:id="@+id/tvFacilityDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="14sp"
+        android:maxLines="3"
+        android:ellipsize="end" />
+
+    <!-- Displays the available healthcare services -->
+    <TextView
+        android:id="@+id/tvFacilityServices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="14sp" />
+
+
+    <!-- Displays the saved healthcare facility photograph -->
+    <ImageView
+        android:id="@+id/ivFacilityImage"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_marginBottom="8dp"
+        android:contentDescription="Healthcare facility image"
+        android:scaleType="centerCrop"
+        android:src="@android:drawable/ic_menu_gallery" />
+
 </LinearLayout>

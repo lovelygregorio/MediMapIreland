@@ -1,6 +1,7 @@
 package com.example.medimapireland.activities
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
@@ -8,8 +9,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.example.medimapireland.R
 import com.example.medimapireland.databinding.ActivityHealthcareFacilityBinding
+import com.example.medimapireland.helpers.saveImage
 import com.example.medimapireland.main.MainApp
 import com.example.medimapireland.models.HealthcareFacilityModel
+import java.io.File
+import android.content.ActivityNotFoundException
 
 // Screen for adding or editing a healthcare facility
 class HealthcareFacilityActivity : AppCompatActivity() {
@@ -32,6 +36,9 @@ class HealthcareFacilityActivity : AppCompatActivity() {
     // Tracks whether the user has selected a location
     private var locationSelected = false
 
+    // Stores the selected healthcare facility image path
+    private var imagePath: String = ""
+
     // Receive the selected location returned by MapActivity
     private val mapLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -53,6 +60,49 @@ class HealthcareFacilityActivity : AppCompatActivity() {
             }
         }
     }
+
+    // Launch the gallery and retrieve the selected image
+    private val imageLauncher =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) {
+                try {
+                    // Save the selected image into internal storage
+                    imagePath = saveImage(this, uri)
+
+                    // Display the selected image
+                    displayFacilityImage()
+                } catch (e: Exception) {
+                    Toast.makeText(
+                        this,
+                        "Unable to save selected image",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+
+
+    // Launch the camera and receive the captured photograph
+    private val cameraLauncher = registerForActivityResult(
+        ActivityResultContracts.TakePicturePreview()
+    ) { bitmap ->
+        if (bitmap != null) {
+            try {
+                // Save the captured photograph into internal storage
+                imagePath = saveImage(this, bitmap)
+
+                // Display the captured photograph
+                displayFacilityImage()
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this,
+                    "Unable to save captured photograph",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -99,6 +149,9 @@ class HealthcareFacilityActivity : AppCompatActivity() {
                 locationSelected = latitude != 53.3498 ||
                         longitude != -6.2603
 
+                // Retrieve the previously saved image
+                imagePath = facility.image.orEmpty()
+
 
                 // Change the screen heading when editing
                 binding.tvFormHeading.text = "Edit Healthcare Facility"
@@ -128,10 +181,16 @@ class HealthcareFacilityActivity : AppCompatActivity() {
                 "locationSelected",
                 locationSelected
             )
+            imagePath = savedInstanceState.getString(
+                "imagePath",
+                imagePath
+            )
         }
 
-        // Display the current location selection
+        // Display the current location and image
         displaySelectedLocation()
+        displayFacilityImage()
+
 
         // Open Google Maps when the Set Location button is clicked
         binding.btnSetLocation.setOnClickListener {
@@ -144,6 +203,24 @@ class HealthcareFacilityActivity : AppCompatActivity() {
 
             // Launch the map and wait for the selected location
             mapLauncher.launch(mapIntent)
+        }
+
+        // Open the gallery to select a healthcare facility image
+        binding.btnChooseImage.setOnClickListener {
+            imageLauncher.launch("image/*")
+        }
+
+        // Open the camera when the user selects Take Photo
+        binding.btnTakePhoto.setOnClickListener {
+            try {
+                cameraLauncher.launch(null)
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(
+                    this,
+                    "Camera is not available",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         }
 
         // Listen for the Save or Update button being clicked
@@ -181,7 +258,8 @@ class HealthcareFacilityActivity : AppCompatActivity() {
                         services = services,
                         lat = latitude,
                         lng = longitude,
-                        zoom = zoom
+                        zoom = zoom,
+                        image = imagePath
                     )
 
                     // Update the facility in shared JSON storage
@@ -204,7 +282,8 @@ class HealthcareFacilityActivity : AppCompatActivity() {
                         services = services,
                         lat = latitude,
                         lng = longitude,
-                        zoom = zoom
+                        zoom = zoom,
+                        image = imagePath
                     )
 
                     // Save the facility to persistent JSON storage
@@ -230,9 +309,23 @@ class HealthcareFacilityActivity : AppCompatActivity() {
         outState.putDouble("longitude", longitude)
         outState.putFloat("zoom", zoom)
         outState.putBoolean("locationSelected", locationSelected)
+        outState.putString("imagePath", imagePath)
 
         super.onSaveInstanceState(outState)
     }
+            // Display the saved facility image or a default placeholder
+            private fun displayFacilityImage() {
+                if (imagePath.isNotBlank() && File(imagePath).exists()) {
+                    binding.facilityImage.setImageURI(null)
+                    binding.facilityImage.setImageURI(
+                        Uri.fromFile(File(imagePath))
+                    )
+                } else {
+                    binding.facilityImage.setImageResource(
+                        android.R.drawable.ic_menu_gallery
+                    )
+                }
+            }
 
     // Display the selected map coordinates on the form
     private fun displaySelectedLocation() {
