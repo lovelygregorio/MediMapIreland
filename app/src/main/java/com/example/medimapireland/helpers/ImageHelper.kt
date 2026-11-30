@@ -68,3 +68,25 @@ fun saveImage(context: Context, bitmap: Bitmap): String {
     // Return the saved image path
     return imageFile.absolutePath
 }
+// Copy a bundled sample image into internal storage
+fun copySampleImage(context: Context, fileName: String): String {
+    val imageDirectory = File(context.filesDir, "images")
+    imageDirectory.mkdirs()
+
+    val imageFile = File(imageDirectory, "sample_$fileName")
+
+    return try {
+        context.assets.open("images/$fileName").use { input ->
+            imageFile.outputStream().use { output ->
+                input.copyTo(output)
+            }
+        }
+
+        // Return the internal image file path
+        imageFile.absolutePath
+    } catch (e: Exception) {
+        // Remove incomplete files and use the default placeholder
+        imageFile.delete()
+        ""
+    }
+}
