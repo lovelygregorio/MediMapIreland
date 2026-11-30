@@ -36,6 +36,11 @@ class MediMapJSONStore(private val context: Context) {
         // Continue generating IDs from existing records
         nextUserId = (data.users.maxOfOrNull { it.id } ?: 0L) + 1L
         nextFacilityId = (data.facilities.maxOfOrNull { it.id } ?: 0L) + 1L
+
+        // Import sample facilities only once
+        if (!data.sampleDataImported) {
+            importSampleFacilities()
+        }
     }
 
     // User storage implementation
@@ -103,6 +108,34 @@ class MediMapJSONStore(private val context: Context) {
             }
         }
 
+    // Import sample healthcare facilities without creating duplicates
+    private fun importSampleFacilities() {
+
+        // Retrieve bundled sample facilities and their images
+        SampleData.getFacilities(context).forEach { facility ->
+
+            // Check whether the facility already exists
+            val alreadyExists = data.facilities.any {
+                it.name.trim().equals(
+                    facility.name.trim(),
+                    ignoreCase = true
+                )
+            }
+
+            // Add only facilities that do not already exist
+            if (!alreadyExists) {
+                facility.id = nextFacilityId++
+                data.facilities.add(facility)
+            }
+        }
+
+        // Prevent sample facilities from being imported again
+        data.sampleDataImported = true
+
+        // Save all application data
+        serialize()
+    }
+
     // Convert application data into JSON and save it
     private fun serialize() {
         val jsonString = gson.toJson(data)
@@ -134,8 +167,5 @@ class MediMapJSONStore(private val context: Context) {
             users = ArrayList(existingUsers),
             facilities = ArrayList(existingFacilities)
         )
-
-        // Save the combined data into medimap.json
-        serialize()
     }
 }

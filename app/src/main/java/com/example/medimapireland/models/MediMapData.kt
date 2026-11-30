@@ -1,11 +1,10 @@
 package com.example.medimapireland.models
 
-// Represents the combined data stored in a single JSON file
+// Container for unified application data
 data class MediMapData(
-
-    // Stores all registered users
     var users: ArrayList<UserModel> = ArrayList(),
+    var facilities: ArrayList<HealthcareFacilityModel> = ArrayList(),
 
-    // Stores all saved healthcare facilities
-    var facilities: ArrayList<HealthcareFacilityModel> = ArrayList()
+    // Track whether sample facilities have already been imported
+    var sampleDataImported: Boolean = false
 )
