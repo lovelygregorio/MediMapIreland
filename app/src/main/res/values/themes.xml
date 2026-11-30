@@ -14,7 +14,7 @@
         <item name="windowSplashScreenBackground">#FFFFFF</item>
 
         <!-- Display the custom MediMap Ireland logo -->
-        <item name="windowSplashScreenAnimatedIcon">@drawable/medimap_splash</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
 
         <!-- Apply the main application theme after the splash screen -->
         <item name="postSplashScreenTheme">@style/Theme.MediMapIreland</item>
