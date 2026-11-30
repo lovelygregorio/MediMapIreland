@@ -13,8 +13,8 @@
         <!-- Set the splash screen background colour -->
         <item name="windowSplashScreenBackground">#FFFFFF</item>
 
-        <!-- Display the MediMap Ireland application icon -->
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <!-- Display the custom MediMap Ireland logo -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/medimap_splash</item>
 
         <!-- Apply the main application theme after the splash screen -->
         <item name="postSplashScreenTheme">@style/Theme.MediMapIreland</item>
